@@ -7,7 +7,13 @@
 
 [StageD.lean](StageD.lean) proves the equality of the three maxima and transfers the results to orthogonal projections. The entry points are Pencil.StageD.maxima, projection_bound, projection_equality, square_projection_strict, projection_product_span and projection_sector. See the [projection proof map](StageD.md) for the tensor conventions.
 
-The checker builds StageA, StageB and StageC in a temporary directory, checks StageD against these builds, then checks the earlier conditional module separately. The physical sector assumptions for PC-266 remain outside these proofs.
+[Physical.lean](Physical.lean) derives the structure at saturation under explicit rate, entropy and trial cost inputs. See [the proof map](Physical.md) for all assumptions and the abstract compactness result. [Bridges.lean](Bridges.lean) proves the partial trace, entropy, spectral perturbation and compactness steps. Its entry points are Pencil.Bridges.qubit_loss and Pencil.Bridges.qubit_uniform. See [the proof map](Bridges.md) for all remaining hypotheses and [the report](bridges-verification.txt) for the 51 new dependency checks.
+
+[Variation.lean](Variation.lean) defines ER by a spectral infimum over covering separable comparators. It derives the variational comparisons of Bridges. The main entry points are Pencil.Variation.loss_bound for Theorem 4 and Pencil.Variation.uniform for Corollary 5 in the fixed model. See [the proof map](Variation.md) and [43 dependency reports](variation-verification.txt).
+
+[Reduction.lean](Reduction.lean) proves the dimension reduction in Pencil.Reduction.reduction and the abstract protocol statement in Pencil.Reduction.rate_invariant. See the [proof map](Reduction.md) and [dependency reports](reduction-verification.txt).
+
+The checker builds StageA through StageD, Physical and Bridges in a temporary directory, then checks Variation, Reduction and the earlier conditional Pencil module.
 
 Lean 4.12.0, mathlib commit 809c3fb3b5c8f5d7dace56e200b426187516535a. With Elan, run from this directory
 
@@ -17,7 +23,7 @@ lake exe cache get
 bash check.sh
 ```
 
-With a matching compiler on PATH and all imported modules on LEAN_PATH, use `bash check.sh --local`. The latter command produced verification.txt. The check fails if Lean reports an error, a sorry dependency or an unexpected axiom list. The algebra is over the real and complex numbers. No extra axioms are declared.
+With a matching compiler on PATH and all imported modules on LEAN_PATH, use `bash check.sh --local`. The original verification.txt covers the unchanged modules. The separate physical-verification.txt records a standalone check of Physical.lean against those dependencies. The check fails if Lean reports an error, a sorry dependency or an unexpected axiom list. The algebra is over the real and complex numbers. No extra axioms are declared.
 
 ## Earlier conditional results in Pencil.lean
 

@@ -3,7 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
 \definecolor{ink}{HTML}{174862}
-\usepackage[colorlinks=true,allcolors=ink,pdftitle={A sharp lower bound for the S(1) norm of rank-two projections},pdfauthor={Grigory I. Rubtsov}]{hyperref}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Loss of distillable entanglement and secret key after discarding one qubit – Residual rank and a sharp bound for rank-two projections},pdfauthor={Grigory I. Rubtsov}]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -17,18 +17,38 @@
 \pagestyle{plain}
 \begin{document}
 \begin{center}
-{\small\color{ink} RESEARCH NOTE \quad $\cdot$ \quad DRAFT FOR REVIEW \quad $\cdot$ \quad 14 DECEMBER 2026}\par\vspace{6mm}
-{\LARGE\bfseries A sharp lower bound for the $S(1)$ norm\\[3pt]of rank-two projections}\par\vspace{5mm}
+{\small\color{ink} RESEARCH NOTE \quad $\cdot$ \quad DRAFT FOR REVIEW \quad $\cdot$ \quad 14 DECEMBER 2026}\par\vspace{3mm}
+{\LARGE\bfseries Loss of distillable entanglement and secret key\\[2pt]after discarding one qubit}\par\vspace{2mm}
+{\large Residual rank and a sharp bound for rank-two projections}\par\vspace{3mm}
 {\large Grigory I. Rubtsov}\\[3pt]
 Institute for Nuclear Research of the Russian Academy of Sciences\\
 \href{https://orcid.org/0000-0002-6106-2673}{ORCID 0000-0002-6106-2673}
 \end{center}
 \begin{abstract}
-Let $P$ be an orthogonal projection of rank two on $\C^a\otimes\C^b$. We prove that its maximum expectation on unit product vectors is at least $3/(a+b)$. We characterize equality by a direct sum of row and column pencils with common parameters. In particular, for $a=b=n$ the bound is attained exactly when $3$ divides $n$. We also obtain a strict inequality for two-planes contained in the span of a prescribed number of product vectors.
+Can discarding one qubit cause an arbitrarily large loss of two-way distillable entanglement or secret key per copy (PC-266)?
+We study the case where the remaining state is separable and the discarded qubit has smaller eigenvalue $0<p<1/2$.
+Both losses are bounded by $2h_2(p)$, where $h_2$ is binary entropy.
+We prove that attaining this ceiling requires an even residual rank $m>3/p-4$.
+For fixed $p$ and a rank cap at or below this threshold, the loss stays uniformly below the ceiling.
+The proof uses a sharp lower bound of $3/(a+b)$ for the $S(1)$ norm of rank-two projections on $\C^a\otimes\C^b$.
 \end{abstract}
 
-\section{The projection problem}
-For a positive operator $P$, its $\sk$ norm is the maximum expectation on a unit product vector \cite[Proposition 4.5]{jk}. Identify $\C^a\otimes\C^b$ isometrically with the complex $a\times b$ matrices with Frobenius inner product. A product vector corresponds to $uv^*$ for unit columns $u,v$, with conjugation on the second factor. For the orthogonal projection $P_E$ onto a two-plane $E$,
+\section{From qubit loss to a projection bound}
+Alice holds $QA$ and Bob holds $B$. For $F$ equal to two-way distillable entanglement or secret key, discarding the qubit $Q$ costs
+$\Delta_F=F(QA:B)_\rho-F(A:B)_{\tr_Q\rho}$.
+Physics Commons \href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-266}{PC-266}
+asks whether $\Delta_F$ can grow without bound as the local dimensions increase.
+This remains open. For separable $R=\tr_Q\rho$ the residual rate vanishes.
+How large must $\operatorname{rank}R$ be for the initial rate to reach $2h_2(p)$,
+where $p\in(0,1/2)$ is the smaller eigenvalue of $\rho_Q$?
+
+The key step is to condition on the less probable eigenlabel of $Q$.
+At equality, the relative entropy bound forces $Q$ to be independent of the purifier.
+The conditional state then has support of dimension $d=m/2$, where $m=\operatorname{rank}R$.
+Separability puts this support in the span of $m$ products, while optimality of the relative entropy comparator bounds its squared product overlaps by $p$ (Section~\ref{physical}).
+For $d\ge2$, a two-plane in this support lies in the span of $m-d+2$ products (Section~4). The strict product-span bound then gives $m>3/p-4$.
+
+For a positive operator $P$, the $\sk$ norm is the maximum expectation on a unit product vector \cite[Proposition 4.5]{jk}. Identify $\C^a\otimes\C^b$ isometrically with the complex $a\times b$ matrices with Frobenius inner product. A unit product corresponds to $uv^*$ for unit columns $u,v$, with conjugation on the second factor. For the orthogonal projection $P_E$ onto a two-plane $E$,
 \[
  \norm{P_E}_{\sk}=\max_{u,v}\norm{P_E(uv^*)}_{\F}^2
  =\max_{0\ne Z\in E}\frac{\norm{Z}_{\op}^2}{\norm{Z}_{\F}^2}=:p(E).
@@ -48,8 +68,6 @@ Equality holds precisely when, up to left and right unitaries, $E$ consists of
 \end{equation}
 where $h,k\ge0$, $h+k>0$, $a=h+2k$ and $b=2h+k$.
 \end{theorem}
-
-For $a=b=n\ge2$, the two bounds in \cite[Theorem 4.15, (6) and (7)]{jk} specialize to $1/(n-1)$ and $2/n^2$. The value $3/(2n)$ improves both when $n>3$. At $n=3$ the familiar antisymmetric example gives equality \cite{liu}. The complex field is essential. The real span of $I_2$ and a rotation by $90^\circ$ has squared ratio $1/2$ throughout its nonzero elements.
 
 \newpage
 \section{Estimating the common block}
@@ -118,22 +136,253 @@ The coefficient of $t^2$ with no $\bar t$ is $Y_0X_0^*Y_0=0$, so $V_0U_0=0$. Thu
 \newpage
 \section{Consequences and scope}
 \begin{corollary}
-If $E$ lies in the span of $m$ product vectors, then $2mp(E)>3$.
+If a complex two-plane $E$ lies in the span of $m$ product vectors, then $2mp(E)>3$.
 \end{corollary}
 \begin{proof}
 Restrict to the spans of their local factors, each of dimension at most $m$. If $2mp(E)\le3$, both dimensions must equal $m$ and equality holds in Theorem~\ref{main}. The local factors on each side are then bases, so fixed invertible transformations make every element diagonal. Its rank is the number of nonzero diagonal entries. A generic vector avoids the kernels of all nonzero coordinate functionals. A nonzero vector in the kernel of one such functional has smaller rank. This contradicts constant rank on the punctured plane.
 \end{proof}
 
-More generally, let a $k$-dimensional sector, $k\ge2$, lie in the span of $N$ products, with squared operator-to-Frobenius ratio at most $p$ throughout the sector. Discard any $k-2$ products. In the quotient by the remaining span, the image of the sector has dimension at most $k-2$. Thus the remaining span contains a two-plane of the sector, so $2p(N-k+2)>3$. At $N=2k$ this yields $N>3/p-4$. This conditional dimension estimate motivated the note in work on Physics Commons \href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-266}{PC-266}. Establishing the sector hypotheses for a physical model is a separate step. The general lockability question remains open here.
+More generally, let a $k$-dimensional sector, $k\ge2$, lie in the span of $N$ products, with squared operator-to-Frobenius ratio at most $p$ throughout the sector. Discard any $k-2$ products. In the quotient by the remaining span, the image of the sector has dimension at most $k-2$. Thus the remaining span contains a two-plane of the sector, so $2p(N-k+2)>3$. At $N=2k$ this yields $N>3/p-4$. Section~\ref{physical} derives these hypotheses for exact loss with a separable residual.
 
-For comparison with the tensor formulation of \cite{tensor}, the complex tensor with Frobenius orthonormal slices $X,Y$ has squared spectral-to-Frobenius ratio $p(E)/2$. The theorem bounds this ratio below by $3/[2(a+b)]$. For square side $n$ equality is possible exactly for $n=3h$ by taking $h=k$ in \eqref{normal}. When $3$ does not divide $n$ compactness of the Grassmannian gives a strict improvement, without determining its size.
+For $a=b=n\ge2$, the two bounds in \cite[Theorem 4.15, (6) and (7)]{jk} specialize to $1/(n-1)$ and $2/n^2$. The value $3/(2n)$ improves both when $n>3$. At $n=3$ the familiar antisymmetric example gives equality \cite{liu}. The complex field is essential. The real span of $I_2$ and a rotation by $90^\circ$ has squared ratio $1/2$ throughout its nonzero elements.
+
+For comparison with the tensor formulation of \cite{tensor}, the complex tensor with Frobenius orthonormal slices $X,Y$ has squared spectral-to-Frobenius ratio $p(E)/2$. Indeed, contracting the first index with a unit vector ranges over the unit sphere of $E$, and the squared Frobenius norm of the tensor is two. The theorem bounds this ratio below by $3/[2(a+b)]$. For square side $n$ equality is possible exactly for $n=3h$ by taking $h=k$ in \eqref{normal}. When $3$ does not divide $n$ compactness of the Grassmannian gives a strict improvement, without determining its size. The rank-two orthogonal projections form a closed bounded set (fix the trace at two), and $p(E)$ varies by at most the operator norm of the projection difference.
+
+\newpage
+\section{Residual sectors after loss of one qubit (PC-266)}\label{physical}
+
+Alice holds $QA$, Bob holds $B$, and $Q$ is a qubit. Write $\rho=\rho_{QAB}$,
+$R=\tr_Q\rho$, and $\omega=\rho_Q$. All spaces are finite dimensional.
+We assume $R$ separable across $A:B$ and $\omega$ of spectrum
+$p_0=1-p$, $p_1=p$ with $0<p<1/2$. Entropies and rates use base two.
+Let $F$ denote either two-way LOCC distillable entanglement $D$ or
+two-way distillable secret key $K_D$ with a purifying adversary. Define the loss
+\[
+ \Delta_F=F(QA:B)_\rho-F(A:B)_R=F(QA:B)_\rho ,
+\]
+where the last equality is justified below. Write
+$h_2(p)=-p\log_2 p-(1-p)\log_2(1-p)$.
+
+\paragraph{Definition.}
+In the eigenbasis of $\omega$, put
+$R_i=p_i^{-1}\langle i|\rho|i\rangle_Q$.
+The \emph{residual sector} for label $i$ is $E_i=\operatorname{ran}R_i$,
+and $P_i$ denotes its orthogonal projection. Since $R=\sum_i p_iR_i$
+with positive weights, $\ker R\subseteq\ker R_i$ and $E_i\subseteq\operatorname{ran}R$.
+Equivalently, $R_i$ is the conditional state of $AB$ if $Q$ is measured
+in that basis. The loss itself is defined by partial trace. The sector
+depends on the extension $\rho$ and need not be determined by $R$ alone.
+
+\begin{theorem}\label{loss}
+Under these assumptions $\Delta_F\le 2h_2(p)$.
+If equality holds, the two sectors are orthogonal of equal dimension
+$d\ge2$. The support of $R$ has a basis of $m=2d$ product vectors.
+Thus $E_1$ lies in the span of those $m$ products, and
+$\max_{\|u\|=\|v\|=1}|\langle u\otimes v,e\rangle|^2\le p$ for every
+unit $e\in E_1$. This maximum is its squared largest Schmidt coefficient. Consequently
+\[
+              m=\operatorname{rank}R=2d>3/p-4 .
+\]
+\end{theorem}
+
+\begin{proof}
+The relative entropy of entanglement is
+\[
+ E_R(\rho)=\inf_{\sigma\ {\rm separable\ across}\ QA:B}
+ D_{\rm rel}(\rho\Vert\sigma),\qquad
+ D_{\rm rel}(\rho\Vert\sigma)=\tr\rho(\log_2\rho-\log_2\sigma),
+\]
+with infinite cost unless $\operatorname{ran}\rho\subseteq\operatorname{ran}\sigma$.
+For the spectral convention see \cite[Def.~5.18, Eq.~(5.87)]{watrous}.
+We use the chain
+\[
+ D\le K_D\le E_R^\infty\le E_R,\qquad E_R^\infty(\rho)=\lim_{n\to\infty} E_R(\rho^{\otimes n})/n.
+\]
+A maximally entangled target is a private state with trivial shield, so
+any entanglement distillation protocol also yields key
+\cite[Def.~6.35]{watrous} and \cite[Def.~6, Thm.~5]{key}.
+The middle inequality is \cite[Thm.~9, Eq.~(159)]{key}.
+Tensor powers of a separable comparator remain separable and their
+costs add \cite[Prop.~5.21]{watrous}, giving the last inequality
+\cite[Eq.~(155)]{key}. Thus $0\le F(R)\le E_R(R)=0$ by choosing $R$ itself.
+
+Purify $\rho$ by $C$ \cite[Thm.~2.10]{watrous}. The separable
+$\sigma=\omega\otimes R$ covers the input support and has cost $I(Q:AB)$
+\cite[Eqs.~(5.108)--(5.110)]{watrous}. Complementary marginals of a
+pure state have the same nonzero spectrum by Schmidt decomposition
+\cite[Eqs.~(1.162)--(1.163)]{watrous}. Hence
+\[
+ \Delta_F\le E_R(\rho)\le D_{\rm rel}(\rho\Vert\sigma)
+ =I(Q:AB)=2S(Q)-I(Q:C)\le 2h_2(p).
+\]
+Here $I(X:Y)=S(X)+S(Y)-S(XY)$. Equality forces optimality of
+$\sigma$ and $\rho_{QC}=\omega\otimes\rho_C$, since mutual information
+is relative entropy to the product of the marginals and vanishes
+only at equality of the states \cite[Thm.~5.38]{watrous}.
+
+\newpage
+Let $t_1,\ldots,t_d$ be the positive eigenvalues of $\rho_C$.
+A Schmidt expansion across $QC:AB$ in the product eigenbasis gives
+\[
+ |\Psi\rangle=\sum_{i=0}^1\sum_{\ell=1}^d
+ \sqrt{p_i t_\ell}\,|i\rangle_Q|\ell\rangle_C|e_{i\ell}\rangle_{AB},
+ \qquad
+ R_i=\sum_{\ell=1}^d t_\ell |e_{i\ell}\rangle\langle e_{i\ell}|.
+\]
+All $2d$ vectors $e_{i\ell}$ are orthonormal, including when some
+Schmidt weights coincide. Hence $R=\sum_i p_i R_i$ has rank $m=2d$.
+In a finite decomposition of the separable $R$ into pure product
+projectors with positive weights \cite[Prop.~6.6]{watrous}, the vectors span its range, since
+its kernel is their common orthogonal complement. Extract a basis of
+$m$ products. Orthogonality of this basis is unnecessary.
+
+For the cap, take any product $v$ on $AB$, put $z=|1\rangle_Q v$,
+$N=\|v\|^2$ and $s=r^2$ with $r>0$. The trial
+$\tau=(\sigma+s|z\rangle\langle z|)/(1+sN)$ is separable.
+Write $\mathcal D$ for relative entropy cost in nats. With $G_t=(\sigma+tI)^{-1}$,
+the integral formula for the logarithm and the rank-one inverse identity give
+\[
+ \mathcal D(\tau)-\mathcal D(\sigma)=\ln(1+sN)-s\int_0^\infty
+ \frac{\langle z|G_t\rho G_t|z\rangle}
+      {1+s\langle z|G_t|z\rangle}\,dt .
+\]
+Indeed, integrate $(1+t)^{-1}-(x+t)^{-1}$ from zero to infinity to
+obtain $\ln x$ for $x>0$. Apply this identity on each positive support
+and trace against $\rho$, which annihilates both kernels. Direct
+multiplication by $\sigma+tI+s|z\rangle\langle z|$ verifies that its
+inverse is $G_t-sG_t|z\rangle\langle z|G_t/(1+s\langle z|G_t|z\rangle)$.
+This gives the displayed difference. See also \cite[Thm.~2]{support}
+for the general optimality criterion.
+Put $y_\ell=\sqrt{p t_\ell}\,e_{1\ell}$. The label-one block is
+$\sum_\ell |y_\ell\rangle\langle y_\ell|$ and the eigenvalue of $\sigma$
+on $|1\rangle e_{1\ell}$ is $p\|y_\ell\|^2$. For $t\ge r$ the denominator
+is at most $1+rN$ since $G_t\le I/t$. Discarding $0<t<r$, integrating
+$(p\|y_\ell\|^2+t)^{-2}$ and using $\ln(1+sN)\le sN$ give
+\[
+ 0\le \mathcal D(\tau)-\mathcal D(\sigma)\le r^2 N-\frac{r^2}{1+rN}
+ \sum_\ell\frac{|\langle y_\ell|v\rangle|^2}{p\|y_\ell\|^2+r}.
+\]
+The lower bound uses optimality. Divide by $r^2$ and let $r\downarrow0$
+to obtain $\langle v|P_1|v\rangle\le pN$. Now take $\|v\|=1$.
+For unit $e\in E_1$, $|\langle v|e\rangle|^2\le\langle v|P_1|v\rangle$.
+In Schmidt coordinates the amplitude is a bilinear form with diagonal
+entries the Schmidt coefficients. Its maximum modulus is the largest
+entry by Cauchy--Schwarz, attained on the corresponding pair. If $d=1$,
+then $E_1$ lies in a span of two products, so its unit vector has
+Schmidt rank at most two and squared largest coefficient at least
+$1/2$, a contradiction. Discard $d-2$ of the basis products. The remaining
+span has codimension $d-2$ in $\operatorname{ran}R$, so its intersection
+with $E_1$ contains a two-plane. Corollary~3 gives $2p(m-d+2)>3$,
+giving $2p(d+2)>3$ and hence $m>3/p-4$.
+\end{proof}
+
+\newpage
+\begin{corollary}\label{uniform}
+Fix $0<p<1/2$ and an integer $M\ge1$ with $M\le3/p-4$.
+There exists $\epsilon(p,M)>0$ such that every input of
+Theorem~\ref{loss} with $\operatorname{rank}R\le M$ satisfies
+\[
+             \Delta_F\le 2h_2(p)-\epsilon(p,M)
+\]
+for both rates, independently of the original local dimensions.
+\end{corollary}
+\begin{proof}
+The proof of Theorem~\ref{loss} excludes even $E_R(\rho)=2h_2(p)$
+under this rank cap. For any such $R$, extract a product basis of its support as
+above. The local factors on each side span at most $M$ dimensions.
+The input is supported on $Q\otimes\operatorname{ran}R$
+\cite[Eq.~(5.109)]{watrous}. Thus local isometries on these supports
+embed it in $2\times M\times M$. For a local support isometry $V$, extend
+$X\mapsto VXV^*$ to a channel by sending weight off the support to a
+fixed state. Use $V^*$ similarly on the image for recovery. These
+are local channels (the replacement term has Kraus operators
+$|u\rangle\langle j|$ for a fixed unit output $u$ and an orthonormal basis of the
+unused subspace). Write $T,U$ for the resulting product channels,
+leaving $Q$ untouched. Then $\rho'=T(\rho)$ and $U(\rho')=\rho$.
+
+\hypertarget{invariance}{\emph{Rate invariance.}}
+For every $n$, if $P_n$ distills from $\rho$, then $P_n\circ U^{\otimes n}$
+on $(\rho')^{\otimes n}$ is LOCC \cite[Def.~6.25, parts 1--3]{watrous}
+and gives exactly the same output. Conversely prepend $T^{\otimes n}$.
+Thus both the Bell target fidelities \cite[Def.~6.35, (6.215)--(6.216)]{watrous}
+and private target errors and key sizes \cite[Def.~6, (102)--(104)]{key}
+are preserved for each block length. Taking suprema gives
+$F(\rho')=F(\rho)$, using \cite[Thm.~5]{key} for a purifying adversary.
+It suffices to bound $E_R$ for the compressed inputs.
+
+A purifier of dimension $2M^2$ suffices \cite[Thm.~2.10]{watrous}.
+By \cite[Prop.~6.6]{watrous} at most $(\operatorname{rank}R)^2\le M^2$
+pure product terms suffice. Zero padding gives common sizes. The
+fixed marginal spectrum is a closed constraint, as is the rank cap
+by vanishing minors. Separable residuals of the stated rank admit
+the above decompositions, parametrized by a compact probability
+simplex and finitely many unit spheres. Intersect their compact image
+with the rank constraint. Taking the inverse image under partial trace
+within the compact state space gives a compact feasible set.
+
+For each full-rank separable comparator the cost is continuous by entropy
+continuity \cite[Thm.~5.26]{watrous} and linearity of the cross term.
+These comparators suffice for the infimum. Indeed, mixing a finite-cost
+comparator with white noise replaces each eigenvalue $\lambda$ by
+$(1-r)\lambda+r/n$ in dimension $n$. As $r\downarrow0$, the positive
+terms converge and zero eigenvalues have zero input weight
+\cite[Eq.~(5.87)]{watrous}. Thus $E_R$ is upper semicontinuous.
+Its maximum is strictly below $2h_2(p)$, and the difference works for
+both rates.
+\end{proof}
+
+\paragraph{Example and scope.}
+For $p=1/10$, exact loss of $2h_2(1/10)$ requires even residual rank
+strictly above $26$, hence at least $28$. The corollary also holds
+at $M=27$ in this example by the same proof and parity.
+This argument assumes neither reverse-hashing saturation nor a
+product eigenbasis for $R$. Titov \cite{titov} optimizes the difference
+of rates under a reverse-hashing hypothesis. For complete erasure his qubit
+construction gives output rate $1+S(\mathcal N\omega)-
+S(\mathcal N^c\omega)=1-h_2(p)>0$ for $p<1/2$, since the channel
+returns a fixed pure state and the complement retains $\omega$. The present result concerns a separable residual.
+It leaves unrestricted PC-266 open and gives no construction attaining
+the ceiling at a nonuniform spectrum.
 
 \paragraph{Verification and disclosure.}
-OpenAI Codex developed the argument, prepared the text and ran the checks under the author's direction. In Lean 4, \texttt{StageA.lean} proves the matrix bound and attainment, \texttt{StageB.lean} classifies equality in both directions, and \texttt{StageC.lean} proves the strict product-span bound and the conditional sector estimates. \texttt{StageD.lean} identifies the two-product norm with both maxima and proves the projection statements in product coordinates. The physical hypotheses for PC-266 remain open here. No independent referee assessment or definitive priority claim is implied.
+OpenAI Codex developed the argument, prepared the text and ran the checks under the author's direction. Lean 4 verifies the matrix and projection results in Stages A--D. For Section~\ref{physical}, \texttt{Physical.lean} and \texttt{Bridges.lean} derive the sector constraints, including a finite spectral proof of the cutoff estimate. \texttt{Variation.lean} defines $E_R$ by a spectral infimum, proves the variational comparisons and establishes the uniform gap for $E_R$ in the fixed model. \texttt{Reduction.lean} proves the dimension reduction. The operational rate comparisons and the LOCC implementation remain analytical. Independent review is pending.
+
+\newpage
+\paragraph{Reading the formal statements.}
+In \texttt{Pencil.Variation}, \texttt{loss\_bound} takes the three
+rate comparisons on page~5 as hypotheses. Theorems
+\texttt{input\_entropy} and \texttt{normalized\_infimum} justify the
+spectral cost in marginal eigenbases, in nats. Equation~(5.87) of
+\cite{watrous} connects that convention to the trace formula.
+In a comparator eigenbasis, each $\log\lambda_j$ carries weight
+$\langle j|\rho|j\rangle$. Finite cost requires zero weight for every
+$\lambda_j=0$. Dividing all costs and rates in nats by $\ln 2$ gives bits.
+Theorem \texttt{uniform} gives a common margin for $E_R$ in the fixed
+model without rate or variational assumptions. In \texttt{Pencil.Reduction}, \texttt{basis\_choice} orders the qubit
+eigenbasis and \texttt{reduction} takes a positive matrix, that basis,
+a rank cap and any finite product decomposition of the residual.
+It constructs a locally compressed state in the model of \texttt{uniform}
+with $M$ coordinates on each side, $2M^2$ purifier slots and $M^2$
+product slots. Theorem \texttt{rate\_invariant} proves equality of
+supremal rates for abstract block protocols closed under prepending
+the two exact conversions. The \hyperlink{invariance}{LOCC argument on page 7} and the channels'
+admissibility use the cited operational definitions. See \texttt{lean/Reduction.md}.
 
 \begin{thebibliography}{9}\small
-\bibitem{jk} N. Johnston and D. W. Kribs, \emph{A Family of Norms With Applications In Quantum Information Theory}, \href{https://arxiv.org/abs/0909.3907}{arXiv:0909.3907}. Numbering follows the arXiv text.
-\bibitem{liu} J. Liu, M.-J. Zhao, L. Chen and Y. Sun, \emph{Characterization of equal-entanglement subspaces}, \href{https://arxiv.org/abs/2612.03033}{arXiv:2612.03033}, Eqs. (15) and (16).
-\bibitem{tensor} Z. Li, Y. Nakatsukasa, T. Soma and A. Uschmajew, \emph{On orthogonal tensors and best rank-one approximation ratio}, \href{https://arxiv.org/abs/1707.02569}{arXiv:1707.02569}, Theorems 3.5 and 4.3.
+\bibitem{jk} N. Johnston and D. W. Kribs, \emph{A Family of Norms With Applications In Quantum Information Theory}, \href{https://arxiv.org/abs/0909.3907v4}{arXiv:0909.3907v4}. Numbering follows the arXiv text.
+\bibitem{liu} J. Liu, M.-J. Zhao, L. Chen and Y. Sun, \emph{Characterization of equal-entanglement subspaces}, \href{https://arxiv.org/abs/2612.03033v1}{arXiv:2612.03033v1}, Eqs. (15) and (16).
+\bibitem{tensor} Z. Li, Y. Nakatsukasa, T. Soma and A. Uschmajew, \emph{On orthogonal tensors and best rank-one approximation ratio}, \href{https://arxiv.org/abs/1707.02569v2}{arXiv:1707.02569v2}, Theorems 3.5 and 4.3.
+\bibitem{watrous} J. Watrous, \emph{The Theory of Quantum Information},
+Cambridge University Press (2018). Numbering follows the
+\href{https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf}{author's 2018 text}.
+\bibitem{key} K. Horodecki, M. Horodecki, P. Horodecki and J. Oppenheim,
+\emph{General paradigm for distilling classical key from quantum states},
+\href{https://doi.org/10.1109/TIT.2008.2009798}{IEEE Trans. Inf. Theory 55, 1898 (2009)}.
+Numbering follows \href{https://arxiv.org/abs/quant-ph/0506189v2}{arXiv:quant-ph/0506189v2}, Sec.~VIII and Sec.~XI.
+\bibitem{support} M. W. Girard, G. Gour and S. Friedland,
+\emph{On convex optimization problems in quantum information theory},
+\href{https://arxiv.org/abs/1402.0034v2}{arXiv:1402.0034v2}, Theorem 2.
+\bibitem{titov} D. Titov, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/133}{Physics Commons PC-266, contribution 133},
+\href{https://github.com/DTitovAI/physics-commons-266-677/blob/10497bf987a4c2a4091d93de1c7aa7b820e84604/pc-266/README.md}{proof at the submitted revision}.
 \end{thebibliography}
 \end{document}

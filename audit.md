@@ -5,7 +5,7 @@ geometry: margin=24mm
 fontsize: 11pt
 ---
 
-This is a second derivation and a set of internal checks by the same AI assistant. There has been no external review. Below $p=p(E)$, $n=a+b$ and $\|\cdot\|_F$ is the Frobenius norm.
+This is a second derivation and a set of internal checks by the same AI assistant. This audit covers the original projection proof and the additional physical application. Below $p=p(E)$, $n=a+b$ and $\|\cdot\|_F$ is the Frobenius norm.
 
 ## A second derivation by Hermitian dilation
 
@@ -51,4 +51,21 @@ StageA.lean verifies the matrix inequality from the operator and Frobenius norms
 
 StageD.lean constructs the tensor coordinate map and uses Mathlib's orthogonal projection. It proves equality of the three attained maxima, including the supremum taken over two independently chosen product vectors. The numerical test constructs explicit projection matrices and checks 162 product expectations against squared singular values. See lean/StageD.md.
 
-The projection bound and the classification are the claims for review. Novelty of the classification has not been established. The PC-266 sector assumptions are external to this note.
+## Revision for PC-266
+
+Theorem 4 derives the hypotheses used by the earlier conditional bound. At equality the purifier is independent of the discarded qubit. The Schmidt expansion gives two orthogonal sectors of equal rank. Separability supplies a spanning set of product vectors even for a singular residual. Selecting a basis requires no product spectral decomposition.
+
+The singular comparator test uses only additions of product projectors, followed by normalization. For a fixed label of weight $p$ and a purifier eigenvalue $t$, the diagonal input weight is $pt$ and the comparator eigenvalue is $p^2t$. The integral of $pt/(p^2t+x)^2$ from zero to infinity is $1/p$. The kernel contributes nothing because the input support is covered. The two-product span rules out sector dimension one by Schmidt rank.
+
+Corollary 5 uses upper semicontinuity of the one-copy relative entropy upper bound. No continuity of operational rates or explicit size of the uniform gap is assumed. Physical.lean checks the finite-cover argument given a compact model and continuous approximating costs. It also derives the sector dimensions and product basis from purification and separability data. The conditional rate theorem uses the published key bound, entropy inputs and the trial estimate on page 6. The code checks the limit of finite sums after the cutoff, while the logarithm and resolvent calculations are analytical. See lean/Physical.md for the full list of hypotheses.
+
+The extension Bridges.lean derives the entropy facts by a weighted scalar Klein inequality. It proves the same cutoff estimate as the resolvent calculation using three spectral moments of the rank-one perturbation. Zero eigenvalues are handled by orthogonality to the update and the old positive eigenvectors. The compact model includes zero purifier weights. Removing the corresponding columns leaves both the residual and the qubit marginal unchanged. The proof of the common margin checks continuity and white-noise approximation. The variational comparisons are inputs to this intermediate module. See lean/Bridges.md.
+
+Variation.lean defines $E_R$ in spectral coordinates. Normalizing the comparator preserves the cost and support. In the block comparisons, a zero eigenvalue forces every input column to have zero weight there. The code also derives equality of complementary spectral entropies, including at degeneracies. The perturbation and white-noise comparisons follow from the spectral infimum and the separable cone. Theorem uniform applies to $E_R$ on the fixed model. The operational interpretation of the rate bounds is analytical. Reduction.lean supplies the dimension reduction. See lean/Variation.md.
+
+## Response to the [editor's request](https://github.com/OpenRSI-Foundation/physics-commons/issues/923#issuecomment-7701972484)
+
+* Page 5 defines the loss by partial trace and the sectors by conditional blocks. The restriction to separable residuals and the nonuniform full-rank spectrum are explicit. Theorem 4 treats both rates.
+* Pages 5–6 derive independence at equality, then orthogonality, dimension $d$, the $2d$ product basis and the squared Schmidt bound $p$. The basis products need not be orthogonal. Corollary 3 on page 4 supplies the strict inequality after the dimension argument on page 6.
+* Page 7 turns the obstruction into a uniform loss gap under a rank cap. No example attaining the ceiling in the restricted class is claimed.
+* Page 8 and lean/Variation.md distinguish the operational comparisons from the formal spectral theorem. Reference [5], Theorem 9, supports only the regularized upper bound. The adjacent comparisons have separate arguments on page 5. The comparison with Titov on page 7 is contextual and supplies no hypothesis of Theorem 4.

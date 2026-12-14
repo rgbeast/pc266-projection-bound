@@ -1,6 +1,6 @@
 name = "pencil"
 version = "0.1.0"
-defaultTargets = ["StageA", "StageB", "StageC", "StageD", "Pencil"]
+defaultTargets = ["StageA", "StageB", "StageC", "StageD", "Physical", "Bridges", "Variation", "Reduction", "Pencil"]
 
 [[require]]
 name = "mathlib"
@@ -21,3 +21,15 @@ name = "StageC"
 
 [[lean_lib]]
 name = "StageD"
+
+[[lean_lib]]
+name = "Physical"
+
+[[lean_lib]]
+name = "Bridges"
+
+[[lean_lib]]
+name = "Variation"
+
+[[lean_lib]]
+name = "Reduction"

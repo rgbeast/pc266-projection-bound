@@ -35,3 +35,31 @@ StageD.lean coordinates the algebraic tensor product using the standard bases an
 The numerical test uses 54 rotated equality pencils, three complex coefficient pairs each and explicit projection matrices. All 162 product expectations agreed with the squared leading singular values within 1e-10. The article and review notes now cover the projection formalization. The physical hypotheses for the PC-266 sector remain to be established.
 
 The full check rebuilt the dependencies in a fresh temporary directory and finished in 12 minutes 8 seconds with Lean 4.12.0. All 34 dependency reports use only propext, Classical.choice and Quot.sound. Nine reports cover Stage D. No external submission was made.
+
+## Revision for issue 923, 14 December 2026
+
+The editor requested a physical derivation in paper.tex. Section 5 now defines the sector by conditioning on the less probable eigenlabel of the discarded qubit. It derives its dimension, product cover and Schmidt cap from exact loss with a separable residual. The derivation uses the relative entropy key bound and a one-sided perturbation at the optimal comparator. Added Physical.lean with 23 theorems covering the conditional derivation and abstract compactness step. The finite-cutoff comparison in the paper records the analytic premise used to derive the projection cap. The proof map lists the remaining inputs, including the published key estimate. The checker now builds StageD as a dependency and inspects every Physical theorem. OpenAI Codex prepared this revision under the author's direction. The formalized projection and sector estimates are unchanged.
+
+Reframed the title, abstract and opening section around PC-266. Section 1 states the unrestricted question and outlines how saturation with a separable residual leads to the two-plane bound. The comparison with earlier projection bounds appears in Section 4. The Lean sources and theorem numbering are unchanged in this editorial pass.
+
+## Spectral proofs for Section 5
+
+Bridges.lean adds 51 theorems across stages E through H. The module constructs purifications and partial traces, derives the zero-information criterion and the cutoff estimate, and proves the common margin for a compact fixed-dimensional model. The spectral derivation of the cutoff uses the moments of a rank-one perturbation. See lean/Bridges.md for details, including the variational comparisons that remain assumptions. OpenAI Codex prepared these proofs under the author's direction.
+
+The separate Lean 4.12.0 compilation of Bridges.lean used the checked StageA through StageD dependencies and a fresh Physical.olean. The standalone output and the incremental development report agree on all 51 axiom lists. The Python results were reproduced. No additional publication or recheck request was sent.
+
+## Spectral variational comparisons
+
+The new Variation.lean module derives the product and perturbation comparisons, normalized infimum and full-rank approximation. It verifies the ER gap on the compact model without assuming cost inequalities. Section 5 still uses rate comparisons and an analytical reduction to the fixed model. See lean/Variation.md for the spectral convention and physical scope.
+
+The standalone Lean 4.12.0 check of Variation.lean used a fresh build of Bridges.lean and the previously checked dependencies. The 43 new dependency reports agree with the incremental results. The combined reports cover 151 declarations. Python output matches results.txt. OpenAI Codex prepared these changes under the author's direction. No revision was posted.
+
+## 14 December 2026 — editorial and reference audit
+
+Checked Section 5 against comment 7701972484 on contribution 923. Added pinpoint references for the rate chain, support, purification, entropy and continuity steps. Applied Watrous, Proposition 6.6, with the residual rank cap to use at most M squared product terms. Clarified the reduction to a two-plane and the spectral convention. This documentation revision leaves the Lean sources unchanged.
+
+## 14 December 2026 — finite-dimensional reduction
+
+Reduction.lean now proves the passage to the fixed amplitude model, including the product-count bound and the change of qubit basis. The protocol result is abstract. The direct application to LOCC on page 7 uses the operational definitions identified in lean/Reduction.md. Checked the cited definitions and Theorem 5 against the author PDF and the arXiv text.
+
+Lean 4.12.0 compiled Reduction.lean in a separate process with the previously built dependencies through Bridges. Its 33 axiom reports match the incremental results. The combined reports cover 184 declarations. The earlier modules were not rebuilt for this check. No revision was posted.
