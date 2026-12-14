@@ -1,0 +1,13 @@
+Skew pencil: characteristic polynomial t*(t-q)^2, p=1/2, (3+3)p=3
+Complex orthonormal pairs checked: 500
+p=3/10, necessary N >= 10
+p=1/4, necessary N >= 10
+p=1/5, necessary N >= 12
+p=1/10, necessary N >= 28
+p=1/100, necessary N >= 298
+Projection expectations on rotated equality types: 162 passed
+Recovered both orthonormal bases and both canonical slices: 54 passed
+Rotated equality types, all h+k from 1 through 9: 54 passed
+Independent dilation witness on generic pairs: 140 passed
+Exact diagonal rank drops: 2
+Exact sector intersections with redundant products: 22

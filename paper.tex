@@ -1,0 +1,139 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{ink}{HTML}{174862}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={A sharp lower bound for the S(1) norm of rank-two projections},pdfauthor={Grigory I. Rubtsov}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathrm F}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\sk}{S(1)}
+\setlength{\parindent}{1.2em}
+\pagestyle{plain}
+\begin{document}
+\begin{center}
+{\small\color{ink} RESEARCH NOTE \quad $\cdot$ \quad DRAFT FOR REVIEW \quad $\cdot$ \quad 14 DECEMBER 2026}\par\vspace{6mm}
+{\LARGE\bfseries A sharp lower bound for the $S(1)$ norm\\[3pt]of rank-two projections}\par\vspace{5mm}
+{\large Grigory I. Rubtsov}\\[3pt]
+Institute for Nuclear Research of the Russian Academy of Sciences\\
+\href{https://orcid.org/0000-0002-6106-2673}{ORCID 0000-0002-6106-2673}
+\end{center}
+\begin{abstract}
+Let $P$ be an orthogonal projection of rank two on $\C^a\otimes\C^b$. We prove that its maximum expectation on unit product vectors is at least $3/(a+b)$. We characterize equality by a direct sum of row and column pencils with common parameters. In particular, for $a=b=n$ the bound is attained exactly when $3$ divides $n$. We also obtain a strict inequality for two-planes contained in the span of a prescribed number of product vectors.
+\end{abstract}
+
+\section{The projection problem}
+For a positive operator $P$, its $\sk$ norm is the maximum expectation on a unit product vector \cite[Proposition 4.5]{jk}. Identify $\C^a\otimes\C^b$ isometrically with the complex $a\times b$ matrices with Frobenius inner product. A product vector corresponds to $uv^*$ for unit columns $u,v$, with conjugation on the second factor. For the orthogonal projection $P_E$ onto a two-plane $E$,
+\[
+ \norm{P_E}_{\sk}=\max_{u,v}\norm{P_E(uv^*)}_{\F}^2
+ =\max_{0\ne Z\in E}\frac{\norm{Z}_{\op}^2}{\norm{Z}_{\F}^2}=:p(E).
+\]
+Indeed, maximize $|u^*Zv|^2$ over unit $u,v$ and Frobenius unit $Z\in E$ in either order. The two-product definition gives the same value since $|\langle x,P_E y\rangle|\le\norm{P_E x}\norm{P_E y}$, with equality at $x=y$.
+
+\begin{theorem}\label{main}
+Every complex two-plane $E\subset M_{a,b}(\C)$ satisfies
+\[
+                 (a+b)p(E)\ge 3 .
+\]
+Equality holds precisely when, up to left and right unitaries, $E$ consists of
+\begin{equation}\label{normal}
+ \bigoplus_{j=1}^{h}\begin{bmatrix}z&w\end{bmatrix}
+ \quad\oplus\quad
+ \bigoplus_{j=1}^{k}\begin{bmatrix}z\\w\end{bmatrix},\qquad z,w\in\C,
+\end{equation}
+where $h,k\ge0$, $h+k>0$, $a=h+2k$ and $b=2h+k$.
+\end{theorem}
+
+For $a=b=n\ge2$, the two bounds in \cite[Theorem 4.15, (6) and (7)]{jk} specialize to $1/(n-1)$ and $2/n^2$. The value $3/(2n)$ improves both when $n>3$. At $n=3$ the familiar antisymmetric example gives equality \cite{liu}. The complex field is essential. The real span of $I_2$ and a rotation by $90^\circ$ has squared ratio $1/2$ throughout its nonzero elements.
+
+\newpage
+\section{Estimating the common block}
+Choose any Frobenius orthonormal basis $X,Y$ of $E$. Put $p=p(E)$. For any unit columns $u,v$,
+\begin{equation}\label{pair}
+             |u^*Xv|^2+|u^*Yv|^2\le p
+\end{equation}
+by maximization over normalized linear combinations. In singular coordinates of $X$ write
+\[
+ X=\begin{pmatrix}D&0\\0&0\end{pmatrix},\qquad
+ Y=\begin{pmatrix}B&U\\V&W\end{pmatrix},\qquad
+ D=\operatorname{diag}(d_1,\ldots,d_s)>0,
+\]
+where $s=\operatorname{rank}X$ and $B$ has size $s\times s$. Empty blocks are allowed.
+
+\begin{lemma}\label{block}
+The common block satisfies $\norm B_{\F}^2\le 2(sp-1)$.
+\end{lemma}
+\begin{proof}
+Put $A=D^2=\operatorname{diag}(\lambda_i)$ and $M=BD$. For any unit $u\in\C^s$ set $\alpha=u^*Au>0$. Use $u$ and $v=Du/\sqrt\alpha$ in \eqref{pair}, extending both by zeros. This yields
+\begin{equation}\label{line}
+            \alpha+|u^*Mu|^2/\alpha\le p .
+\end{equation}
+Take $H$ to be either $(M+M^*)/2$ or $(M-M^*)/(2\mathrm i)$. The Hermitian solution of $(AL+LA)/2=H$ has entries $L_{ij}=2H_{ij}/(\lambda_i+\lambda_j)$. On a unit eigenvector $Lu=t u$ we have $u^*Hu=t\alpha$. Keeping just this component of $u^*Mu$ in \eqref{line} gives $t^2\alpha\le p-\alpha$. Sum over an orthonormal eigenbasis and use $\tr A=1$ to get
+\begin{equation}\label{cost}
+ \sum_{i,j}\frac{2|H_{ij}|^2}{\lambda_i+\lambda_j}
+ =\tr(HL)=\tr(AL^2)\le sp-1 .
+\end{equation}
+The left sum uses the original diagonal basis of $A$. Adding the two estimates and interchanging $i,j$ in the terms with $|M_{ji}|^2$ gives
+\[
+ \sum_{i,j}\frac{2\lambda_j|B_{ij}|^2}{\lambda_i+\lambda_j}\le2(sp-1).
+\]
+For $X^*,Y^*$ the same calculation replaces $\lambda_j$ in the numerator by $\lambda_i$ after relabelling. Averaging proves the lemma.
+\end{proof}
+
+Every row and column of $Y$ has squared norm at most $p$. Counting the last $a-s$ rows and last $b-s$ columns counts $W$ twice. Thus
+\begin{equation}\label{tail}
+ 1+\norm W_{\F}^2\le \norm B_{\F}^2+(a+b-2s)p\le(a+b)p-2 .
+\end{equation}
+This proves the inequality in Theorem~\ref{main}. At equality $W=0$ and all four instances of \eqref{cost} are tight.
+
+\newpage
+\section{Equality forces the block form}
+Assume $(a+b)p=3$. Write $L_R,L_I$ for the two Hermitian solutions in Lemma~\ref{block}, and set
+\[
+ T=L_R+\mathrm iL_I,\qquad T_{ij}=\frac{2M_{ij}}{\lambda_i+\lambda_j},
+ \qquad G=pI_s-A .
+\]
+Every eigenvector test in the proof is tight, since all its slacks are nonnegative. For $L_Ru=tu$ we therefore have $u^*Mu=t\alpha$ and $(1+t^2)\alpha=p$. The component of $(X+tY)v$ along $u$ is $(1+t^2)\sqrt\alpha$, equal to the upper bound $\sqrt{p(1+t^2)}$ on its norm. Its perpendicular component vanishes. Taking the first $s$ coordinates and multiplying by $\sqrt\alpha$ yields $(A+tM)u=pu$. For $L_Iu=tu$ the corresponding scalar is $u^*Mu=\mathrm i t\alpha$, so use $X-\mathrm i tY$. The two eigenbases give
+\[
+ ML_R=G,\qquad -\mathrm i ML_I=G,\qquad MT=0,\qquad MT^*=2G .
+\]
+Taking adjoints gives $TM^*=2G$, hence $MG=MTM^*/2=0$. If $\lambda_j\ne p$, column $j$ of $M$ and therefore of $B$ vanishes. Yet the $j$th diagonal entry of the identity $MT^*=2G$ for the \emph{adjoint pair}, whose matrix in place of $M$ is $B^*D$, reads
+\[
+           \sum_i\frac{2\lambda_i |B_{ij}|^2}{\lambda_i+\lambda_j}
+             =2(p-\lambda_j).
+\]
+This contradiction proves $D=\sqrt p\,I_s$ and $sp=1$. The lemma now gives $B=0$. The choice of $X$ was arbitrary, so every unit matrix of the plane has this singular spectrum.
+
+Replace both basis matrices by $X_0=X/\sqrt p$ and $Y_0=Y/\sqrt p$. Write $U_0=U/\sqrt p$, $V_0=V/\sqrt p$. Equality in the row and column bounds of \eqref{tail} makes $U_0$ an isometry and $V_0$ a coisometry. Indeed their Gram matrices $U_0^*U_0,V_0V_0^*$ are contractions with full trace. For $Z=X_0+tY_0$, the common singular spectrum gives
+\[
+                  ZZ^*Z=(1+|t|^2)Z \qquad(t\in\C).
+\]
+The coefficient of $t^2$ with no $\bar t$ is $Y_0X_0^*Y_0=0$, so $V_0U_0=0$. Thus the ranges of $U_0$ and $V_0^*$ are orthogonal. Their dimensions $h=b-s$ and $k=a-s$ sum to $s$ since $a+b=3s$. Use their columns as a common orthonormal basis in the first $s$ coordinates on both sides. Permuting rows and columns now yields \eqref{normal}. Conversely each block in \eqref{normal} has one singular value $\sqrt{|z|^2+|w|^2}$, so $p=1/(h+k)$. This completes the proof.
+
+\newpage
+\section{Consequences and scope}
+\begin{corollary}
+If $E$ lies in the span of $m$ product vectors, then $2mp(E)>3$.
+\end{corollary}
+\begin{proof}
+Restrict to the spans of their local factors, each of dimension at most $m$. If $2mp(E)\le3$, both dimensions must equal $m$ and equality holds in Theorem~\ref{main}. The local factors on each side are then bases, so fixed invertible transformations make every element diagonal. Its rank is the number of nonzero diagonal entries. A generic vector avoids the kernels of all nonzero coordinate functionals. A nonzero vector in the kernel of one such functional has smaller rank. This contradicts constant rank on the punctured plane.
+\end{proof}
+
+More generally, let a $k$-dimensional sector, $k\ge2$, lie in the span of $N$ products, with squared operator-to-Frobenius ratio at most $p$ throughout the sector. Discard any $k-2$ products. In the quotient by the remaining span, the image of the sector has dimension at most $k-2$. Thus the remaining span contains a two-plane of the sector, so $2p(N-k+2)>3$. At $N=2k$ this yields $N>3/p-4$. This conditional dimension estimate motivated the note in work on Physics Commons \href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-266}{PC-266}. Establishing the sector hypotheses for a physical model is a separate step. The general lockability question remains open here.
+
+For comparison with the tensor formulation of \cite{tensor}, the complex tensor with Frobenius orthonormal slices $X,Y$ has squared spectral-to-Frobenius ratio $p(E)/2$. The theorem bounds this ratio below by $3/[2(a+b)]$. For square side $n$ equality is possible exactly for $n=3h$ by taking $h=k$ in \eqref{normal}. When $3$ does not divide $n$ compactness of the Grassmannian gives a strict improvement, without determining its size.
+
+\paragraph{Verification and disclosure.}
+OpenAI Codex developed the argument, prepared the text and ran the checks under the author's direction. In Lean 4, \texttt{StageA.lean} proves the matrix bound and attainment, \texttt{StageB.lean} classifies equality in both directions, and \texttt{StageC.lean} proves the strict product-span bound and the conditional sector estimates. \texttt{StageD.lean} identifies the two-product norm with both maxima and proves the projection statements in product coordinates. The physical hypotheses for PC-266 remain open here. No independent referee assessment or definitive priority claim is implied.
+
+\begin{thebibliography}{9}\small
+\bibitem{jk} N. Johnston and D. W. Kribs, \emph{A Family of Norms With Applications In Quantum Information Theory}, \href{https://arxiv.org/abs/0909.3907}{arXiv:0909.3907}. Numbering follows the arXiv text.
+\bibitem{liu} J. Liu, M.-J. Zhao, L. Chen and Y. Sun, \emph{Characterization of equal-entanglement subspaces}, \href{https://arxiv.org/abs/2612.03033}{arXiv:2612.03033}, Eqs. (15) and (16).
+\bibitem{tensor} Z. Li, Y. Nakatsukasa, T. Soma and A. Uschmajew, \emph{On orthogonal tensors and best rank-one approximation ratio}, \href{https://arxiv.org/abs/1707.02569}{arXiv:1707.02569}, Theorems 3.5 and 4.3.
+\end{thebibliography}
+\end{document}
