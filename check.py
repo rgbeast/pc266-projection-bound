@@ -65,10 +65,12 @@ for rows,cols in [(2,3),(3,3),(4,6),(5,5),(6,4),(7,8)]:
             count += 1
 print("Complex orthonormal pairs checked:",count)
 
-for p,expected in [(Fraction(3,10),10),(Fraction(1,4),10),(Fraction(1,5),12),
+for p,expected in [(Fraction(3,10),8),(Fraction(1,4),10),(Fraction(1,5),12),
                    (Fraction(1,10),28),(Fraction(1,100),298)]:
-    N = max(10,2*((3/p-4)//2+1))
-    assert N==expected and N>3/p-4
+    bound = 3/p - 4
+    N = max(4, 2*(bound//2 + 1))
+    assert N == expected and N > bound
+    assert N == 4 or N-2 <= bound
     print(f"p={p}, necessary N >= {N}")
 
 # Distinct check by Hermitian dilation, independent of the block code above.
